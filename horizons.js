@@ -138,13 +138,13 @@ export class Horizons {
   this.onMotion=e=>this.setPaused(e.detail.paused);
   this.onContextLost=e=>{e.preventDefault();cancelAnimationFrame(this.frame);this.frame=0;canvas.parentElement.dataset.fallback='true';};
   this.onContextRestored=()=>{this.textures.clear();this.flightCloud=null;this.initialize();if(this.flight!==null)this.setFlight(this.flight);this.schedule();};
-  addEventListener('scroll',this.onScroll,{passive:true});addEventListener('resize',this.onResize);
+  addEventListener('scroll',this.onScroll,{passive:true});document.body.addEventListener('scroll',this.onScroll,{passive:true});addEventListener('resize',this.onResize);
   addEventListener('ziv:motion',this.onMotion);document.addEventListener('visibilitychange',this.onVisibility);
   this.media.addEventListener('change',this.onReduced);
   canvas.addEventListener('webglcontextlost',this.onContextLost);canvas.addEventListener('webglcontextrestored',this.onContextRestored);
   this.target=this.progress();this.current=this.target;this.schedule();
  }
- progress(){return clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));}
+ progress(){const m=window.zivScrollMetrics?.();return clamp(m?m.top/m.max:scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));}
  initialize(){
   const gl=this.gl;
   const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
@@ -255,7 +255,7 @@ export class Horizons {
   gl.activeTexture(gl.TEXTURE0+slot);const texture=this.texture(p.file,p.color);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(this.uniforms['map'+suffix],slot);
  }
  destroy(){
-  this.destroyed=true;cancelAnimationFrame(this.frame);removeEventListener('scroll',this.onScroll);removeEventListener('resize',this.onResize);removeEventListener('ziv:motion',this.onMotion);
+  this.destroyed=true;cancelAnimationFrame(this.frame);removeEventListener('scroll',this.onScroll);document.body.removeEventListener('scroll',this.onScroll);removeEventListener('resize',this.onResize);removeEventListener('ziv:motion',this.onMotion);
   document.removeEventListener('visibilitychange',this.onVisibility);this.media.removeEventListener('change',this.onReduced);
   this.canvas.removeEventListener('webglcontextlost',this.onContextLost);this.canvas.removeEventListener('webglcontextrestored',this.onContextRestored);
   for(const t of this.textures.values())this.gl.deleteTexture(t);this.gl.deleteTexture(this.nebulaTexture);this.gl.deleteBuffer(this.buffer);this.gl.deleteProgram(this.program);

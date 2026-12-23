@@ -1,13 +1,12 @@
 (() => {
   'use strict';
   const recipient = '525539480470';
-  const defaultMessage = 'Hola, vi zivcreativo.shop y quiero cotizar mi sistema para mi negocio.';
+  const defaultMessage = 'Hola Ismael, quiero cotizar mi sistema.';
+  const quickMessage = defaultMessage+' Vendo: ';
   const params = new URLSearchParams(location.search);
   const utm = Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k => [k, (params.get(k)||'').trim().slice(0,100)]).filter(([,v]) => v));
-  const source = utm.utm_source || 'directo';
   let origin = 'directo';
   const waURL = message => 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(message);
-  const sourceLine = utm.utm_source ? '\nFuente: ' + utm.utm_source + (utm.utm_campaign ? ' · ' + utm.utm_campaign : '') : '';
   function track(name, details = {}) {
     const event = {event:name,...utm,source:utm.utm_source||origin,origin,...details};
     window.dataLayer = window.dataLayer || [];
@@ -15,7 +14,7 @@
     document.dispatchEvent(new CustomEvent('ziv:conversion', {detail:event}));
   }
   document.querySelectorAll('[data-whatsapp]').forEach(a => {
-    a.href = waURL(defaultMessage + sourceLine);
+    a.href = waURL(quickMessage);
     a.addEventListener('click', () => track('whatsapp_click'));
   });
   document.querySelectorAll('[data-quote]').forEach(a => {
@@ -53,12 +52,13 @@
     requestId=requestId||uuid();
     const lead={id:requestId,nombre:value('nombre'),negocio:value('negocio'),telefono:value('telefono'),producto:value('producto'),canales:data.getAll('canales'),necesidades:data.getAll('necesidades'),ciudad:value('ciudad'),fuente:utm.utm_source||origin,origen:origin,utm,website:value('website')};
     const list=items=>items.length?items.join(', '):'Sin especificar';
-    const message=[defaultMessage,'','Nombre: '+lead.nombre,'Negocio: '+lead.negocio,'WhatsApp: '+lead.telefono,'Vendo: '+lead.producto,'Canales actuales: '+list(lead.canales),'Necesito: '+list(lead.necesidades),'Ciudad: '+(lead.ciudad||'Sin especificar'),'Fuente: '+lead.fuente,...(origin!=='directo'?['Origen de cotización: '+origin]:[]),...Object.entries(utm).filter(([key])=>key!=='utm_source').map(([key,val])=>key+': '+val)].join('\n');
+    const sourceDetails=[lead.fuente,...(utm.utm_source&&origin!=='directo'&&origin!==utm.utm_source?[origin]:[]),...(utm.utm_campaign?['campaña: '+utm.utm_campaign]:[])].join(' · ');
+    const message=[defaultMessage,'','Nombre: '+lead.nombre,'Negocio: '+lead.negocio,'WhatsApp: '+lead.telefono,'Vendo: '+lead.producto,'Canales actuales: '+list(lead.canales),'Necesito: '+list(lead.necesidades),'Ciudad: '+(lead.ciudad||'Sin especificar'),'Fuente: '+sourceDetails].join('\n');
     send.href=waURL(message);
     track('quote_form_submitted');
     // If no service is configured, communicate the truth rather than claim to have saved the data.
     if(!endpoint){
-      setState('error','¡Tu cotización está lista!','Para recibir tus datos, abre WhatsApp y pulsa Enviar. Por el momento no se guardan en la web.');
+      setState('whatsapp','¡Tu cotización está lista!','Pulsa Enviar en WhatsApp para que me llegue. Por ahora tus datos no se guardan en la web.');
       revealWA();
       track('whatsapp_click',{placement:'quote_form'});
       window.open(send.href,'_blank','noopener');

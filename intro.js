@@ -32,19 +32,21 @@ export class OrbitalIntro {
   });
   this.media.addEventListener('change',()=>{if(this.media.matches&&this.active)this.finish();});
   background.canvas.addEventListener('webglcontextlost',()=>{if(this.active)this.element.dataset.renderer='fallback';});
-  if(this.root.classList.contains('flight-pending'))this.start(false).catch(()=>this.finish());
+  // Entry always remains visible. Only the footer replay starts the full flight.
+  this.openPage();
  }
  async start(replay=false){
   if(this.active)return;
   clearTimeout(this.exitTimer);
   if(this.media.matches){this.openPage();return;}
-  if(!replay&&(!this.root.classList.contains('flight-pending')||document.hidden)){this.openPage();return;}
+  if(!replay||document.hidden){this.openPage();return;}
+  this.element.hidden=false;
   this.active=true;this.paused=false;this.elapsed=0;this.last=0;this.lastDraw=0;
   this.previousPaused=this.background.paused;
   this.root.classList.remove('flight-revealing');this.root.classList.add('flight-active');
   this.element.dataset.state='loading';this.element.dataset.renderer=this.background.gl&&!this.background.failed?'webgl':'fallback';this.element.setAttribute('aria-hidden','false');
   this.content.forEach(node=>{node.inert=true;});
-  scrollTo({top:0,left:0,behavior:'instant'});
+  (window.zivScrollRoot?.()||document.scrollingElement).scrollTo({top:0,left:0,behavior:'instant'});
   this.pause.setAttribute('aria-pressed','false');this.pause.textContent='Pausar';
   if(replay&&this.replay.matches(':focus-visible'))this.skip.focus({preventScroll:true});
   this.background.setPaused(true);this.background.setFlight(0);
@@ -53,7 +55,7 @@ export class OrbitalIntro {
   const ready=await Promise.race([this.background.ready,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),2700);})]);
   clearTimeout(timer);
   if(!this.active)return;
-  if(!replay&&!this.root.classList.contains('flight-pending')){this.finish();return;}
+
   if(!ready)this.element.dataset.renderer='fallback';
   clearTimeout(window.zivFlightFallback);
   this.root.classList.remove('flight-pending');this.element.dataset.state='playing';
@@ -96,7 +98,7 @@ export class OrbitalIntro {
  openPage(){
   clearTimeout(window.zivFlightFallback);
   this.root.classList.remove('flight-pending','flight-active');
-  this.element.setAttribute('aria-hidden','true');this.element.dataset.state='hidden';
+  this.element.hidden=true;this.element.setAttribute('aria-hidden','true');this.element.dataset.state='hidden';
   this.content.forEach(node=>{node.inert=false;});
  }
  finish(){
@@ -112,6 +114,6 @@ export class OrbitalIntro {
   this.content.forEach(node=>{node.inert=false;});
   try{sessionStorage.setItem(SESSION_KEY,'seen');}catch{}
   if(this.element.contains(document.activeElement))document.activeElement.blur();
-  this.exitTimer=setTimeout(()=>{this.element.dataset.state='hidden';this.root.classList.remove('flight-revealing');},1050);
+  this.exitTimer=setTimeout(()=>{this.element.hidden=true;this.element.dataset.state='hidden';this.root.classList.remove('flight-revealing');},1050);
  }
 }

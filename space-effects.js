@@ -13,8 +13,8 @@ export class SpaceEffects {
   this.glow=this.makeGlow();this.nebula=this.makeNebula();
   background?.setNebula(this.nebula);
   this.tick=this.tick.bind(this);this.resize=this.resize.bind(this);this.sync=this.sync.bind(this);
-  this.onScroll=()=>{this.scrollTarget=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);};
-  addEventListener('resize',this.resize);addEventListener('scroll',this.onScroll,{passive:true});
+  this.onScroll=()=>{const m=window.zivScrollMetrics?.();this.scrollTarget=m?m.top/m.max:scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);};
+  addEventListener('resize',this.resize);addEventListener('scroll',this.onScroll,{passive:true});document.body.addEventListener('scroll',this.onScroll,{passive:true});
   document.addEventListener('visibilitychange',this.sync);this.media.addEventListener('change',this.sync);
   this.observer=new MutationObserver(this.sync);
   this.observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});

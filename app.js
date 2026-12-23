@@ -1,7 +1,7 @@
-import {AstronautOrbit} from './astronaut.js?v=20261222-conversion';
-import {Horizons} from './horizons.js?v=20261104-depth1';
-import {OrbitalIntro} from './intro.js?v=20261222-grid3';
-import {SpaceEffects} from './space-effects.js?v=20261104-depth1';
+import {AstronautOrbit} from './astronaut.js?v=20261222-art1';
+import {Horizons} from './horizons.js?v=20261222-art1';
+import {OrbitalIntro} from './intro.js?v=20261222-art1';
+import {SpaceEffects} from './space-effects.js?v=20261222-art1';
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=document.querySelector('#motion');
 let paused=media.matches;
@@ -18,8 +18,15 @@ function applyMotion(){
 motion.addEventListener('click',()=>{paused=!paused;applyMotion();});
 media.addEventListener('change',()=>{paused=media.matches;applyMotion();});applyMotion();
 let progressFrame=0;
-function progress(){progressFrame=0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);document.querySelector('#progress').style.transform=`scaleX(${Math.min(1,scrollY/max)})`;}
-addEventListener('scroll',()=>{if(!progressFrame)progressFrame=requestAnimationFrame(progress);},{passive:true});addEventListener('resize',progress);progress();
+function progress(){
+ progressFrame=0;const metrics=window.zivScrollMetrics?.()||{top:scrollY,max:Math.max(1,document.documentElement.scrollHeight-innerHeight)};
+ const p=Math.min(1,metrics.top/metrics.max);
+ document.querySelector('#progress').style.transform=`scaleX(${p})`;
+ document.documentElement.style.setProperty('--page-progress',String(p));
+ document.documentElement.style.setProperty('--parallax-y',paused?'0px':`${-100*p}px`);
+}
+const onPageScroll=()=>{if(!progressFrame)progressFrame=requestAnimationFrame(progress);};
+addEventListener('scroll',onPageScroll,{passive:true});document.body.addEventListener('scroll',onPageScroll,{passive:true});addEventListener('resize',progress);progress();
 
 new AstronautOrbit(background);
 new OrbitalIntro(background);

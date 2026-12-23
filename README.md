@@ -42,3 +42,11 @@ La portada mantiene una llegada cinematográfica de 1.4 s por detrás del conten
 - El formulario valida campos y registra el origen de la cotización (UTM, demo o tarjeta de servicio). La ruta de WhatsApp se mantiene. Para activar el guardado, configura el atributo data-lead-endpoint del formulario con una URL HTTPS que reciba JSON mediante POST text/plain y devuelva {ok:true,saved:true,notified:true}. No se confirma el guardado si la respuesta no lo acredita.
 - Hasta conectar un backend, el visitante debe pulsar Enviar en WhatsApp, y la página no afirma haber almacenado los datos.
 - Eventos de conversión expuestos en window.dataLayer y ziv:conversion, sin respuestas personales. No hay panel de analítica conectado.
+
+## Recorrido visual · diciembre 2026
+
+La entrada automática usa exclusivamente una breve animación de fondo; `#launch-intro` nace oculto y solamente se activa mediante «Repetir despegue». Las escenas originales de servicios se sirven en una textura WebP compacta. Las tarjetas de visión, ruta, ayuda y cotización conservan el lenguaje espacial sin ocultar la oferta. La demo muestra una cuadrícula completa de destinos. En pantallas de hasta 700 px, el sitio dispone de un área desplazable y una franja independiente de WhatsApp; el fondo usa las métricas del área desplazable.
+
+La página de diagnóstico `qa/mobile.html` permite revisar viewports de 360, 390 y 430 px en navegador; no es una medición en dispositivos físicos. Incluye modo flyer para verificar que no se activa la entrada automática.
+
+Hasta conectar un endpoint real, el formulario prepara un WhatsApp y no conserva prospectos. Ver `backend/README.md` para conectar la cuenta de Google, la hoja privada y la notificación a hola@ziv.mx. El texto de la interfaz debe actualizarse al confirmar guardado y notificación.

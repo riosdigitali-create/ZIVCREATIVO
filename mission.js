@@ -33,10 +33,10 @@ function renderSolarSystem(launch = false) {
     const radius = Math.hypot(x-205, (y-178+.25*(x-205))/.75);
     const color = palette[(index-1) % palette.length];
     const path = 'M205 178 Q'+(205+.36*(x-205))+' '+(y+35)+' '+x+' '+y;
-    const width = name === 'Mercado Libre' ? 109 : 86;
+    const width = name === 'Mercado Libre' ? 117 : 98;
     const size = radius * 2.55;
     const ring = `<g transform="translate(205 178) matrix(1,-.25,0,.75,0,0)"><ellipse cx="0" cy="0" rx="${radius}" ry="${radius}" fill="none" stroke="${color}" stroke-width=".65" opacity=".23"/></g>`;
-    const badge = '<g transform="translate('+x+' '+y+')"><rect x="'+(-width/2)+'" y="-12" width="'+width+'" height="24" rx="12" fill="#081725" stroke="'+color+'"/><image href="assets/canales/'+domain+'.png" x="'+(5-width/2)+'" y="-8" width="16" height="16"/><text x="9" y="4" text-anchor="middle" fill="#fff" font-size="11" font-family="system-ui">'+name+'</text></g>';
+    const badge = '<g transform="translate('+x+' '+y+')"><rect x="'+(-width/2)+'" y="-12" width="'+width+'" height="24" rx="12" fill="#081725" stroke="'+color+'"/><image href="'+brandAssets[domain]+'" x="'+(5-width/2)+'" y="-8" width="16" height="16"/><text x="9" y="4" text-anchor="middle" fill="#fff" font-size="11" font-family="system-ui">'+name+'</text></g>';
     const travel = launch ? '<g opacity="0"><image href="assets/chancla.webp" x="-12" y="-13" width="24" height="26"/><animateMotion begin="indefinite" dur="2s" path="'+path+'"/><animate attributeName="opacity" begin="indefinite" dur="2s" values="0;1;1;0" keyTimes="0;.08;.94;1"/></g>' : '';
     return {ring,badge,travel};
   });

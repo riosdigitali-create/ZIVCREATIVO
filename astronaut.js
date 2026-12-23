@@ -18,7 +18,7 @@ export class AstronautOrbit {
    this.width=document.documentElement.clientWidth;this.height=innerHeight;
    this.heroHeight=this.hero.getBoundingClientRect().height;
    const bounds=this.title.getBoundingClientRect();
-   this.titleTop=bounds.top+scrollY;this.titleHeight=bounds.height;
+   this.titleTop=bounds.top+(window.zivScrollMetrics?.().top??scrollY);this.titleHeight=bounds.height;
    this.render(this.lastFrame);
    background.schedule();
   };
@@ -32,10 +32,11 @@ export class AstronautOrbit {
  }
  render(frame){
   if(!this.image.complete||!this.image.naturalWidth||this.background.flight!==null){this.element.style.visibility='hidden';return;}
-  const w=this.width,h=this.height,mobile=w<700;
+  const w=this.width,h=this.height,mobile=matchMedia('(max-width:700px)').matches;
+  if(mobile){this.element.style.visibility='visible';this.element.dataset.distant='false';return;}
   const first=this.background.bodies(0,w,h).a;
   const world=[frame?.a,frame?.b].find(body=>body?.index===2)||first;
-  const maxScroll=Math.max(1,document.documentElement.scrollHeight-h);
+  const maxScroll=window.zivScrollMetrics?.().max??Math.max(1,document.documentElement.scrollHeight-h);
   const progress=frame?.progress??this.background.current;
   const staticPortrait=this.media.matches||this.background.paused||!this.background.gl||this.background.failed;
   const q=staticPortrait?0:clamp(progress*maxScroll/(this.heroHeight*1.12));
