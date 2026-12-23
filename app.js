@@ -1,6 +1,6 @@
 import {AstronautOrbit} from './astronaut.js?v=20261222-conversion';
 import {Horizons} from './horizons.js?v=20261104-depth1';
-import {OrbitalIntro} from './intro.js?v=20261222-fallback';
+import {OrbitalIntro} from './intro.js?v=20261222-grid3';
 import {SpaceEffects} from './space-effects.js?v=20261104-depth1';
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=document.querySelector('#motion');

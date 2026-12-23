@@ -75,3 +75,43 @@ footer{padding-bottom:86px}footer>a:not(.identity){font-size:12px;letter-spacing
 
 .quote-submit:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:360px){body>header{padding-inline:4%;gap:4px}.header-actions{gap:5px}.header-actions .navcta{font-size:11px;padding:9px}.header-wa{font-size:11px}header .identity{font-size:15px}}
+
+/* 1.4-second cinematic arrival: the original cockpit lives behind the offer. */
+.orbit-ambient .hero::before {
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:center/cover no-repeat url("assets/flight/cockpit.webp");
+  animation:ziv-ambient-cabin 1.4s cubic-bezier(.22,.75,.25,1) both;
+}
+html.orbit-ambient{overflow-x:clip}
+.orbit-ambient .orbital-background{animation:ziv-ambient-orbit 1.4s cubic-bezier(.22,.75,.25,1) both}
+@keyframes ziv-ambient-cabin{0%{opacity:.72}70%{opacity:.22}100%{opacity:0}}
+@keyframes ziv-ambient-orbit{0%{transform:scale(1.1)}100%{transform:scale(1)}}
+/* The headline is never focused or outlined on entry; keep keyboard rings on controls. */
+.hero h1,.hero h1:focus{outline:none;border:0;box-shadow:none;text-shadow:none}
+.hero h1:focus-visible{outline:none}
+.brand-section{padding:44px 6%;background:#040f1ee8;border-block:1px solid var(--line)}
+.brand-inner{max-width:1280px;margin:auto}
+.brand-inner h2{font-size:clamp(27px,3.5vw,47px);line-height:1.12;letter-spacing:-.045em;margin:0 0 22px}
+.brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.brand-card{height:104px;display:flex;align-items:center;justify-content:center;min-width:0;padding:20px;background:#fff;border:1px solid #e6e9ee;border-radius:14px}
+.brand-card img{display:block;max-width:100%;width:180px;height:auto;max-height:54px;object-fit:contain;filter:none;border:none;box-shadow:none}
+.brand-other{margin-top:17px;color:#ecf5ff;font-size:14px;line-height:1.5}
+.brand-disclaimer{margin:9px 0 0;max-width:1040px;font-size:12px;line-height:1.6;color:#b9cce1}
+#channel-list .demo-brand,.shelves div .demo-brand{width:70px;height:30px;object-fit:contain;padding:4px;background:white;border-radius:5px;filter:none}
+.demo-disclaimer{max-width:900px;margin:0 auto 22px}
+.lead-trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.quote-result[data-state="error"]{background:#3d241b;border-color:#ce9b72}
+.quote-result[data-state="pending"]{background:#112c44;border-color:#88c1ef}
+@media(max-width:900px){.brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero h1{font-size:clamp(31px,8.2vw,52px)}
+ .brand-section{padding:30px 6%}.brand-inner h2{margin-bottom:16px}
+ .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .brand-card{height:82px;padding:14px}.brand-card img{max-height:44px;width:150px}
+ .quotation{padding-bottom:112px}
+ .quote-form{padding-bottom:32px;scroll-margin-bottom:84px}
+ .quote-form input,.check-option,.quote-submit{scroll-margin:90px 0}
+ .floating-wa{bottom:max(12px,env(safe-area-inset-bottom))}
+ body:has(.quote-form:focus-within) .floating-wa{opacity:.7;transform:scale(.85);transform-origin:right bottom}
+}
+@media(prefers-reduced-motion:reduce){.orbit-ambient .hero::before,.orbit-ambient .orbital-background{animation:none}}

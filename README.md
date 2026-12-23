@@ -35,10 +35,10 @@ Revisar escritorio y móvil, recorrido, selección de canales, finalización, re
 
 ## Captación comercial (2026-12-22)
 
-La portada recupera la entrada orbital cinematográfica original de 9,6 segundos (cabina, ascenso y salida a órbita). Se reproduce una vez por sesión y mantiene los controles de omitir, pausar y repetir. La reproducción automática se omite para enlaces con utm_source=flyer/instagram, navegación directa a secciones y movimiento reducido. Se conserva el fondo WebGL original, el astronauta y el simulador. Cuando WebGL no está disponible o no carga a tiempo, la misma cabina, secuencia de textos y duración se reproducen con una vista orbital animada en CSS.
+La portada mantiene una llegada cinematográfica de 1.4 s por detrás del contenido. Se omite para UTM, enlaces a secciones y movimiento reducido. El despegue original de 9.6 s continúa disponible mediante «Repetir despegue», con alternativa CSS cuando WebGL no está disponible.
 
-- `conversion.css` y `conversion.js` añaden WhatsApp, cotización, servicios y FAQ.
-- El formulario valida los campos obligatorios y el WhatsApp mexicano de diez dígitos, prepara una conversación con las respuestas y la fuente de procedencia, pero **no guarda datos ni envía automáticamente el mensaje**. El visitante debe pulsar Enviar en WhatsApp. No hay servidor ni base de datos por decisión del propietario.
-- Se emiten eventos `whatsapp_click`, `quote_click`, `quote_form_submitted` y `demo_completed` en `window.dataLayer` y `ziv:conversion`, sin datos personales. No hay proveedor de analítica conectado ni panel de medición.
-- Para rastrear fuentes, usar `?utm_source=flyer` o `?utm_source=instagram` en los enlaces de campaña. Los mensajes incluyen la fuente.
-- intro.js e intro.css controlan la entrada orbital original y su reproducción manual desde el pie.
+- Las marcas de la sección de canales y la demo se limitan a los canales definidos para la oferta: Mercado Libre, Amazon, Walmart y Coppel. Su acceso requiere autorización de la cuenta de vendedor. Las marcas no implican alianzas.
+- Activos originales: Mercado Libre (CDN de navegación oficial, https://http2.mlstatic.com/ui/navigation/2.3.5/mercadolibre/logo__large@2x.png), Amazon (https://press.aboutamazon.com/logos), Walmart (versión México, https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025;_Alt_2).svg), Coppel (https://commons.wikimedia.org/wiki/File:Coppel_2025.svg). Se sirven localmente sin modificaciones.
+- El formulario valida campos y registra el origen de la cotización (UTM, demo o tarjeta de servicio). La ruta de WhatsApp se mantiene. Para activar el guardado, configura el atributo data-lead-endpoint del formulario con una URL HTTPS que reciba JSON mediante POST text/plain y devuelva {ok:true,saved:true,notified:true}. No se confirma el guardado si la respuesta no lo acredita.
+- Hasta conectar un backend, el visitante debe pulsar Enviar en WhatsApp, y la página no afirma haber almacenado los datos.
+- Eventos de conversión expuestos en window.dataLayer y ziv:conversion, sin respuestas personales. No hay panel de analítica conectado.

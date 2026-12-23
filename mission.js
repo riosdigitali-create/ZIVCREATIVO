@@ -1,15 +1,11 @@
 const byId = id => document.getElementById(id);
-const destinations = [
-  ['Tu web', ''], ['Liverpool','liverpool.com.mx'], ['Walmart','walmart.com.mx'],
-  ['Mercado Libre','mercadolibre.com.mx'], ['Amazon','amazon.com.mx'], ['Coppel','coppel.com'],
-  ['TikTok Shop','tiktok.com'], ['Claro Shop','claroshop.com'], ['eBay','ebay.com'],
-  ['Etsy','etsy.com'], ['AliExpress','aliexpress.com']
-];
+const destinations = [['Tu web',''], ['Mercado Libre','mercadolibre.com.mx'], ['Amazon','amazon.com.mx'], ['Walmart','walmart.com.mx'], ['Coppel','coppel.com']];
 const initialChannels = destinations.map((_, index) => index);
 const selected = new Set(initialChannels);
 const action = byId('seller-action');
 let mode = 'upload';
-const logo = (domain) => domain ? '<img alt="" src="assets/canales/'+domain+'.png">' : '<span aria-hidden="true">◎</span>';
+const brandAssets = {'mercadolibre.com.mx':'assets/marcas/mercadolibre.png','amazon.com.mx':'assets/marcas/amazon.png','walmart.com.mx':'assets/marcas/walmart.svg','coppel.com':'assets/marcas/coppel.svg'};
+const logo = (domain) => domain ? '<img class="demo-brand" alt="" src="'+brandAssets[domain]+'">' : '<span aria-hidden="true">◎</span>';
 function renderChoices() {
   byId('channel-list').innerHTML = destinations.map(([name,domain],i) =>
     '<button type="button" data-index="'+i+'" aria-pressed="'+selected.has(i)+'" '+(i===0?'disabled':'')+'>'+logo(domain)+name+'<b>'+(selected.has(i)?'✓':'+')+'</b></button>'
@@ -31,7 +27,7 @@ function renderSolarSystem(launch = false) {
   const channels = destinations.map(([name, domain], index) => ({name, domain, index}))
     .filter(channel => channel.index && selected.has(channel.index));
   const palette = ['#83caff', '#a6d9ff', '#4a9fff', '#b3e6ff', '#72d1ed'];
-  const positions = [[120,40],[276,46],[342,100],[351,157],[337,218],[280,284],[158,302],[66,250],[52,179],[64,101]];
+  const positions = [[114,57],[296,57],[302,272],[108,272],[60,170],[350,170]];
   const orbits = channels.map(({name,domain,index}) => {
     const [x,y] = positions[index-1];
     const radius = Math.hypot(x-205, (y-178+.25*(x-205))/.75);

@@ -46,7 +46,7 @@ export class OrbitalIntro {
   this.content.forEach(node=>{node.inert=true;});
   scrollTo({top:0,left:0,behavior:'instant'});
   this.pause.setAttribute('aria-pressed','false');this.pause.textContent='Pausar';
-  this.skip.focus({preventScroll:true});
+  if(replay&&this.replay.matches(':focus-visible'))this.skip.focus({preventScroll:true});
   this.background.setPaused(true);this.background.setFlight(0);
   this.paint(0);
   let timer;
@@ -111,7 +111,7 @@ export class OrbitalIntro {
   this.element.dataset.state='leaving';this.element.setAttribute('aria-hidden','true');
   this.content.forEach(node=>{node.inert=false;});
   try{sessionStorage.setItem(SESSION_KEY,'seen');}catch{}
-  const heading=document.querySelector('.hero h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
+  if(this.element.contains(document.activeElement))document.activeElement.blur();
   this.exitTimer=setTimeout(()=>{this.element.dataset.state='hidden';this.root.classList.remove('flight-revealing');},1050);
  }
 }
