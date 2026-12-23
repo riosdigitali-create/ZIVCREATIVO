@@ -1,4 +1,4 @@
-import {AstronautOrbit} from './astronaut.js?v=20261222-art1';
+
 import {Horizons} from './horizons.js?v=20261222-art1';
 import {OrbitalIntro} from './intro.js?v=20261222-art1';
 import {SpaceEffects} from './space-effects.js?v=20261222-art1';
@@ -28,6 +28,7 @@ function progress(){
 const onPageScroll=()=>{if(!progressFrame)progressFrame=requestAnimationFrame(progress);};
 addEventListener('scroll',onPageScroll,{passive:true});document.body.addEventListener('scroll',onPageScroll,{passive:true});addEventListener('resize',progress);progress();
 
-new AstronautOrbit(background);
-new OrbitalIntro(background);
+
+const flight=new OrbitalIntro(background);
+document.querySelector('.watch').addEventListener('click',()=>flight.start(true).catch(()=>flight.finish()));
 new SpaceEffects(background);

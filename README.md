@@ -1,10 +1,12 @@
-# ZIV Creativo · Horizontes azules
+# ZIV Creativo · Recorrido orbital
 
 Sitio público: https://zivcreativo.shop/
 
 Sitio estático publicado mediante GitHub Pages desde `main`, carpeta raíz. Conservar `CNAME`. El repositorio de `ziv.mx` es independiente.
 
-La portada conserva el contenido y la demo del ZIP proporcionado por el usuario, con una paleta azul y un fondo continuo inspirado en su HTML «Horizontes · Desde el borde».
+La portada conserva el contenido y la demo del ZIP proporcionado por el usuario, con una paleta azul y violeta y un fondo inspirado en su HTML «Horizontes · Desde el borde».
+
+`flight.css` y `flight.js` controlan la navegación, el movimiento al desplazar la página y las escenas `assets/journey/orbit.webp` y `assets/journey/rings.webp`. El recorrido respeta la preferencia de movimiento reducido.
 
 ## Fondo
 
@@ -18,7 +20,7 @@ Mapas de Solar System Scope, CC BY 4.0; fuente, licencia y adaptaciones document
 
 - `index.html`, `style.css`: portada y diseño responsivo.
 - `app.js`: inicializa el fondo, el control de movimiento y la aparición de contenido.
-- `mission.js`: simulación local de publicación, con producto y controles azules.
+- `mission.js`: simulación local de publicación, con una selección de canales.
 - `horizontes.html`: recorrido independiente con selector de planetas y modo sin guía.
 - `scripts/export-horizons.py`: genera un HTML autónomo con todos los mapas y el motor incluidos. Ejemplo: `python scripts/export-horizons.py C:/ruta/Horizontes-Afinado.html`.
 - Portafolio, galerías y demos anteriores conservados.
@@ -45,7 +47,7 @@ La portada mantiene una llegada cinematográfica de 1.4 s por detrás del conten
 
 ## Recorrido visual · diciembre 2026
 
-La entrada automática usa exclusivamente una breve animación de fondo; `#launch-intro` nace oculto y solamente se activa mediante «Repetir despegue». Las escenas originales de servicios se sirven en una textura WebP compacta. Las tarjetas de visión, ruta, ayuda y cotización conservan el lenguaje espacial sin ocultar la oferta. La demo muestra una cuadrícula completa de destinos. En pantallas de hasta 700 px, el sitio dispone de un área desplazable y una franja independiente de WhatsApp; el fondo usa las métricas del área desplazable.
+La entrada automática usa exclusivamente una breve animación de fondo; `#launch-intro` nace oculto y se activa con «Ver despegue» en la portada o «Repetir despegue» en el pie. Las escenas originales de servicios se sirven en una textura WebP compacta. Las tarjetas de visión, ruta, ayuda y cotización conservan el lenguaje espacial sin ocultar la oferta. La demo muestra una cuadrícula completa de destinos. En pantallas de hasta 700 px, el sitio dispone de un área desplazable y una franja independiente de WhatsApp; el fondo usa las métricas del área desplazable.
 
 La página de diagnóstico `qa/mobile.html` permite revisar viewports de 360, 390 y 430 px en navegador; no es una medición en dispositivos físicos. Incluye modo flyer para verificar que no se activa la entrada automática.
 
