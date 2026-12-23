@@ -35,7 +35,7 @@ Revisar escritorio y móvil, recorrido, selección de canales, finalización, re
 
 ## Captación comercial (2026-12-22)
 
-La portada recupera la entrada orbital cinematográfica original de 9,6 segundos (cabina, ascenso y salida a órbita). Se reproduce una vez por sesión y mantiene los controles de omitir, pausar y repetir. La reproducción automática se omite para enlaces con utm_source=flyer/instagram, navegación directa a secciones y movimiento reducido. Se conserva el fondo WebGL original, el astronauta y el simulador.
+La portada recupera la entrada orbital cinematográfica original de 9,6 segundos (cabina, ascenso y salida a órbita). Se reproduce una vez por sesión y mantiene los controles de omitir, pausar y repetir. La reproducción automática se omite para enlaces con utm_source=flyer/instagram, navegación directa a secciones y movimiento reducido. Se conserva el fondo WebGL original, el astronauta y el simulador. Cuando WebGL no está disponible o no carga a tiempo, la misma cabina, secuencia de textos y duración se reproducen con una vista orbital animada en CSS.
 
 - `conversion.css` y `conversion.js` añaden WhatsApp, cotización, servicios y FAQ.
 - El formulario valida los campos obligatorios y el WhatsApp mexicano de diez dígitos, prepara una conversación con las respuestas y la fuente de procedencia, pero **no guarda datos ni envía automáticamente el mensaje**. El visitante debe pulsar Enviar en WhatsApp. No hay servidor ni base de datos por decisión del propietario.
