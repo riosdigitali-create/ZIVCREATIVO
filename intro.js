@@ -1,4 +1,4 @@
-const SESSION_KEY='ziv-orbital-entry-v1';
+const SESSION_KEY='ziv-orbital-entry-v2';
 const DURATION=9600;
 const clamp=n=>Math.min(1,Math.max(0,n));
 const smooth=(a,b,n)=>{n=clamp((n-a)/(b-a));return n*n*(3-2*n);};
@@ -10,7 +10,7 @@ export class OrbitalIntro {
   this.skip=document.querySelector('#flight-skip');this.pause=document.querySelector('#flight-pause');
   this.replay=document.querySelector('#launch-replay');
   if(!background.gl||background.failed)this.replay.hidden=true;
-  this.content=[...document.querySelectorAll('body>header,body>main,body>footer')];
+  this.content=[...document.querySelectorAll('body>header,body>main,body>footer,body>.floating-wa')];
   this.media=matchMedia('(prefers-reduced-motion: reduce)');
   this.frame=0;this.elapsed=0;this.active=false;this.paused=false;
   this.skip.addEventListener('click',()=>this.finish());
