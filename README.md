@@ -35,10 +35,10 @@ Revisar escritorio y móvil, recorrido, selección de canales, finalización, re
 
 ## Captación comercial (2026-12-22)
 
-La portada utiliza un destello orbital de 800 ms que no bloquea contenido ni controles, omitido para enlaces con utm_source=flyer/instagram, navegación directa a secciones y movimiento reducido. Se conserva el fondo WebGL original, el astronauta y el simulador.
+La portada recupera la entrada orbital cinematográfica original de 9,6 segundos (cabina, ascenso y salida a órbita). Se reproduce una vez por sesión y mantiene los controles de omitir, pausar y repetir. La reproducción automática se omite para enlaces con utm_source=flyer/instagram, navegación directa a secciones y movimiento reducido. Se conserva el fondo WebGL original, el astronauta y el simulador.
 
 - `conversion.css` y `conversion.js` añaden WhatsApp, cotización, servicios y FAQ.
 - El formulario valida los campos obligatorios y el WhatsApp mexicano de diez dígitos, prepara una conversación con las respuestas y la fuente de procedencia, pero **no guarda datos ni envía automáticamente el mensaje**. El visitante debe pulsar Enviar en WhatsApp. No hay servidor ni base de datos por decisión del propietario.
 - Se emiten eventos `whatsapp_click`, `quote_click`, `quote_form_submitted` y `demo_completed` en `window.dataLayer` y `ziv:conversion`, sin datos personales. No hay proveedor de analítica conectado ni panel de medición.
 - Para rastrear fuentes, usar `?utm_source=flyer` o `?utm_source=instagram` en los enlaces de campaña. Los mensajes incluyen la fuente.
-- Se conservan los archivos intro.js e intro.css como referencia histórica, sin cargarlos en la portada actual.
+- intro.js e intro.css controlan la entrada orbital original y su reproducción manual desde el pie.
