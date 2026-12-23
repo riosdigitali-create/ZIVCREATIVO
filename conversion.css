@@ -1,6 +1,5 @@
 /* Conversion layer: preserve the orbital identity and keep the offer legible. */
-.ziv-entrance .orbital-background{animation:orbital-enter .8s ease-out both}
-@keyframes orbital-enter{from{filter:brightness(.45);transform:scale(1.04)}to{filter:brightness(1);transform:scale(1)}}
+html:is(.flight-pending,.flight-active) .floating-wa{visibility:hidden;pointer-events:none}
 .header-actions{display:flex;align-items:center;gap:12px}
 .header-wa{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap;color:#ecf7ff}
 .wa-dot{display:block;width:8px;height:8px;border-radius:50%;background:#52df8d;box-shadow:0 0 14px #52df8d88}
@@ -73,7 +72,6 @@ footer{padding-bottom:86px}footer>a:not(.identity){font-size:12px;letter-spacing
  footer{padding-bottom:84px}.legal.pad{padding-block:20px}
 }
 @media(max-width:360px){.hero h1{font-size:31px}.hero-bottom p{font-size:14px}.header-wa{padding:9px}.hero{padding-top:82px}.hero-bottom{gap:13px}}
-@media(prefers-reduced-motion:reduce){.ziv-entrance .orbital-background{animation:none}}
 
 .quote-submit:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:360px){body>header{padding-inline:4%;gap:4px}.header-actions{gap:5px}.header-actions .navcta{font-size:11px;padding:9px}.header-wa{font-size:11px}header .identity{font-size:15px}}
