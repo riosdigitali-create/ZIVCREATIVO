@@ -9,7 +9,6 @@ export class OrbitalIntro {
   this.element=document.querySelector('#launch-intro');
   this.skip=document.querySelector('#flight-skip');this.pause=document.querySelector('#flight-pause');
   this.replay=document.querySelector('#launch-replay');
-  if(!background.gl||background.failed)this.replay.hidden=true;
   this.content=[...document.querySelectorAll('body>header,body>main,body>footer,body>.floating-wa')];
   this.media=matchMedia('(prefers-reduced-motion: reduce)');
   this.frame=0;this.elapsed=0;this.active=false;this.paused=false;
@@ -32,18 +31,18 @@ export class OrbitalIntro {
    else if(!this.paused){this.last=0;this.schedule();}
   });
   this.media.addEventListener('change',()=>{if(this.media.matches&&this.active)this.finish();});
-  background.canvas.addEventListener('webglcontextlost',()=>{if(this.active)this.finish();});
+  background.canvas.addEventListener('webglcontextlost',()=>{if(this.active)this.element.dataset.renderer='fallback';});
   if(this.root.classList.contains('flight-pending'))this.start(false).catch(()=>this.finish());
  }
  async start(replay=false){
   if(this.active)return;
   clearTimeout(this.exitTimer);
-  if(this.media.matches||!this.background.gl||this.background.failed){this.openPage();return;}
+  if(this.media.matches){this.openPage();return;}
   if(!replay&&(!this.root.classList.contains('flight-pending')||document.hidden)){this.openPage();return;}
   this.active=true;this.paused=false;this.elapsed=0;this.last=0;this.lastDraw=0;
   this.previousPaused=this.background.paused;
   this.root.classList.remove('flight-revealing');this.root.classList.add('flight-active');
-  this.element.dataset.state='loading';this.element.setAttribute('aria-hidden','false');
+  this.element.dataset.state='loading';this.element.dataset.renderer=this.background.gl&&!this.background.failed?'webgl':'fallback';this.element.setAttribute('aria-hidden','false');
   this.content.forEach(node=>{node.inert=true;});
   scrollTo({top:0,left:0,behavior:'instant'});
   this.pause.setAttribute('aria-pressed','false');this.pause.textContent='Pausar';
@@ -54,7 +53,8 @@ export class OrbitalIntro {
   const ready=await Promise.race([this.background.ready,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),2700);})]);
   clearTimeout(timer);
   if(!this.active)return;
-  if(!ready||(!replay&&!this.root.classList.contains('flight-pending'))){this.finish();return;}
+  if(!replay&&!this.root.classList.contains('flight-pending')){this.finish();return;}
+  if(!ready)this.element.dataset.renderer='fallback';
   clearTimeout(window.zivFlightFallback);
   this.root.classList.remove('flight-pending');this.element.dataset.state='playing';
   this.element.querySelector('#flight-status').textContent='SISTEMAS LISTOS';
@@ -70,6 +70,8 @@ export class OrbitalIntro {
   if(p>=1)this.finish();else this.schedule();
  }
  paint(p){
+  const rise=smooth(.07,.76,p),arrival=smooth(.76,1,p);
+  this.element.style.setProperty('--fallback-orbit',`translate(${18*arrival}vw,${18+35*rise-29*arrival}vh) scale(${2.8-1.76*rise-.14*arrival})`);
   this.element.style.setProperty('--brand-opacity',1-smooth(.66,.88,p));
   this.element.style.setProperty('--brand-shift',`${-18*smooth(.60,.88,p)}px`);
   this.element.style.setProperty('--cockpit-opacity',1-smooth(.77,.99,p));
