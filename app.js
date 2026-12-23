@@ -1,6 +1,5 @@
-import {AstronautOrbit} from './astronaut.js?v=20261104-ascent1';
+import {AstronautOrbit} from './astronaut.js?v=20261222-conversion';
 import {Horizons} from './horizons.js?v=20261104-depth1';
-import {OrbitalIntro} from './intro.js?v=20261104-ascent1';
 import {SpaceEffects} from './space-effects.js?v=20261104-depth1';
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=document.querySelector('#motion');
@@ -22,5 +21,4 @@ function progress(){progressFrame=0;const max=Math.max(1,document.documentElemen
 addEventListener('scroll',()=>{if(!progressFrame)progressFrame=requestAnimationFrame(progress);},{passive:true});addEventListener('resize',progress);progress();
 
 new AstronautOrbit(background);
-new OrbitalIntro(background);
 new SpaceEffects(background);

@@ -40,8 +40,8 @@ export class AstronautOrbit {
   const staticPortrait=this.media.matches||this.background.paused||!this.background.gl||this.background.failed;
   const q=staticPortrait?0:clamp(progress*maxScroll/(this.heroHeight*1.12));
   const depth=smooth(0,1,q);
-  const baseX=mobile?first.x+w*.22:first.x-w*.085;
-  const baseY=mobile?this.titleTop+this.titleHeight*.30:first.y-h*.015;
+  const baseX=w*.83;
+  const baseY=mobile?Math.max(84,this.titleTop+18):h*.50;
   const x=mix(baseX,world.x,depth*.94);
   const y=mix(baseY,world.y,depth*.94);
   const scale=1-.87*depth;
