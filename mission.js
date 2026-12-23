@@ -71,10 +71,12 @@ action.onclick=()=>{
     mode='done'; byId('targets').hidden=true; byId('phase').textContent='03 / PUBLICACIÓN';
     byId('seller-title').textContent='Del panel al escaparate'; byId('seller-hint').textContent='Una ficha. '+selected.size+' '+(selected.size===1?'destino.':'destinos.');
     showRoute(); byId('seller-status').textContent='Demostración de publicación completada.'; action.textContent='Volver a probar';
+    byId('demo-close').hidden=false;
+    document.dispatchEvent(new CustomEvent('ziv:demo-completed'));
     action.focus({preventScroll:true});
   } else {
     mode='upload'; selected.clear();initialChannels.forEach(index => selected.add(index));
-    for(const id of ['dispatch','targets','product-sheet']) byId(id).hidden=true;
+    for(const id of ['dispatch','targets','product-sheet','demo-close']) byId(id).hidden=true;
     byId('phase').textContent='01 / PRODUCTO';byId('seller-title').textContent='Nueva mercancía';
     byId('seller-hint').textContent='Prueba con esta chancla.';action.textContent='Subir mercancía';
     byId('seller-status').textContent='Simulación · Sin publicaciones reales';
