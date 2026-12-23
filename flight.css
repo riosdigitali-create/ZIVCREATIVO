@@ -230,3 +230,14 @@ body.paused :is(.product-slab img,#hero-astronaut img,.flight-down span){animati
   @keyframes enter-channel{from{opacity:.25;translate:0 var(--rise,15px)}to{opacity:1;translate:0 0}}
  }
 }
+@media(max-width:1050px){
+ #contacto .quote-intro{grid-template-columns:minmax(0,1fr) 35%;align-items:center}
+ #contacto .quote-art{aspect-ratio:1;width:100%;max-width:234px;justify-self:center;margin:0}
+ #contacto .quote-planet{inset:0;width:100%;height:100%;object-fit:contain}
+}
+@media(max-width:700px){
+ #contacto .quote-intro{grid-template-columns:minmax(0,1fr) 37%}
+ #contacto .quote-art{max-width:182px}
+ #contacto .quote-intro h2{font-size:clamp(31px,9.4vw,52px)}
+ #contacto .quote-intro .eyebrow{letter-spacing:.075em}
+}
