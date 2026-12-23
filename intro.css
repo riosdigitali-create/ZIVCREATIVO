@@ -57,3 +57,7 @@ html{scrollbar-gutter:stable}
 .flight-skip{min-height:44px}
 .flight-pause{min-height:44px;min-width:64px}
 .flight-revealing body.paused>:is(header,main,footer){animation-play-state:running!important}
+
+/* The original cockpit and timing remain available without a WebGL context. */
+.launch-intro[data-renderer="fallback"]{background:radial-gradient(ellipse at 50% 80%,#21466b 0%,#071629 36%,#01040b 76%)}
+.launch-intro[data-renderer="fallback"]::before{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:14%;height:100%;background:url('assets/horizons/earth-fallback.webp') center/contain no-repeat;transform:var(--fallback-orbit,translateY(18vh) scale(2.8));will-change:transform;pointer-events:none}
