@@ -71,13 +71,13 @@
     try{
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(lead),signal:controller.signal,redirect:'follow',credentials:'omit'});
       const payload=await response.json();
-      if(!response.ok||payload?.ok!==true||payload?.saved!==true)throw new Error(payload?.error||'guardado no confirmado');
+      if(!response.ok||payload?.ok!==true||payload?.saved!==true||payload.id!==requestId)throw new Error(payload?.error||'guardado no confirmado');
       saved=true;
-      setState('success','¡Listo! Recibí tus datos.','Te escribo por WhatsApp para armar tu propuesta.');
+      setState('success','¡Recibí tu solicitud!','Tus datos quedaron guardados. Si quieres añadir detalles, puedes escribirme por WhatsApp.');
       track('quote_saved',{notified:payload.notified===true});
       if(payload.notified!==true)track('lead_notification_failed');
     } catch(error){
-      setState('error','No pudimos confirmar el guardado.','Tus respuestas siguen completas. Adelanta por WhatsApp para que Ismael las reciba o vuelve a intentar.');
+      setState('error','No pudimos confirmar el guardado.','Tus respuestas siguen completas. Vuelve a intentar o envía tu solicitud por WhatsApp.');
       track('lead_save_failed',{reason:error?.name==='AbortError'?'timeout':'unconfirmed'});
     } finally {
       clearTimeout(timeout);submitting=false;submit.disabled=saved;submit.textContent=saved?'Cotización recibida':'Quiero mi cotización';revealWA();
